@@ -11,8 +11,11 @@ Assembly name: `GDF.AddressableAssetLoader`
 - Public abstract `AddressablePrefabsLoaderService<TView>` base service for prefab-root component loading.
 - Deduplicates parallel requests for the same addressable reference.
 - Caches successful load handles for repeated lookups.
-- Supports explicit `Unload(...)` by the original `AssetReference`.
-- Releases all cached handles on `Dispose()`.
+- Counts owners: each `LoadAssetAsync` takes one, each `Unload(...)` gives one back, and the handle is released when
+  the last owner unloads, also while the asset is still loading.
+- Keys assets by `AssetReference.RuntimeKey`, so sub-assets of one file (sprites of an atlas) stay apart.
+- A failed load returns `null`, releases its handle and leaves the reference usable; the next call loads again.
+- Releases all cached handles on `Dispose()`; later loads return `null`.
 
 ## Requirements
 
@@ -25,7 +28,7 @@ Assembly name: `GDF.AddressableAssetLoader`
 Add this dependency to `Packages/manifest.json`:
 
 ```json
-"com.gdf.addressable-asset-loader": "https://github.com/AlexPyriel/AddressableAssetLoader.git#v1.0.1"
+"com.gdf.addressable-asset-loader": "https://github.com/AlexPyriel/AddressableAssetLoader.git#v2.0.0"
 ```
 
 For development tracking (not recommended for production), use `#main` instead of a tag.
@@ -33,7 +36,7 @@ For development tracking (not recommended for production), use `#main` instead o
 You can also install it from Unity Package Manager:
 
 - `Window -> Package Manager -> + -> Add package from git URL...`
-- `https://github.com/AlexPyriel/AddressableAssetLoader.git#v1.0.1`
+- `https://github.com/AlexPyriel/AddressableAssetLoader.git#v2.0.0`
 
 ## Usage
 
@@ -63,6 +66,9 @@ builder.Register<AddressableGunLoaderService>(Lifetime.Singleton);
 
 `AddressablePrefabsLoaderService<TView>` is intended for addressable prefabs where callers want a required root component instead of the raw `GameObject`.
 
+Pair every load with one unload. Two features that load the same asset each call `Unload` when done; the asset stays
+loaded until both have. Call the services from the main thread.
+
 ## Assembly Definition Notes
 
 `GDF.AddressableAssetLoader` is a dedicated runtime assembly. Concrete loader subclasses live in
@@ -72,6 +78,9 @@ about which asset types are available.
 ## Tests
 
 EditMode tests cover concurrent request deduplication, cached handle reuse, explicit unload, prefab component resolution, and invalid prefab cleanup.
+Play Mode tests load real Addressables content (failed loads, atlas sub-assets, shared owners, unload during load,
+loads after `Dispose`) and compile only with the `GDF_PACKAGE_TEST_HOST` scripting define, in a dedicated test project
+that provides that content.
 
 ## License
 

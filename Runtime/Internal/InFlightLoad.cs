@@ -14,16 +14,9 @@ namespace AddressableAssetLoader.Internal
         internal UniTaskCompletionSource<TAsset> CompletionSource { get; } = new();
 
         /// <summary>
-        /// Gets a value indicating whether the in-flight load was canceled by an unload or dispose action.
+        /// Gets or sets how many callers own the asset once it arrives. An unload during the load lowers it;
+        /// at zero the arriving handle is released instead of cached.
         /// </summary>
-        internal bool IsCanceled { get; private set; }
-
-        /// <summary>
-        /// Marks the in-flight load as canceled.
-        /// </summary>
-        internal void Cancel()
-        {
-            IsCanceled = true;
-        }
+        internal int Owners { get; set; }
     }
 }

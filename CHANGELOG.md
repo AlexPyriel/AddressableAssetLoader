@@ -1,5 +1,24 @@
 # Changelog
 
+## [2.0.0] - 2026-11-23
+
+`Unload` gives back one ownership instead of releasing the asset at once: code that loads an asset several times must
+unload it as many times.
+
+### Changed
+
+- Each `LoadAssetAsync` takes one ownership and each `Unload` gives one back; the handle is released with the last.
+- Assets are keyed by `AssetReference.RuntimeKey`.
+- Loads go through `Addressables.LoadAssetAsync` with the runtime key instead of `AssetReference.LoadAssetAsync`.
+
+### Fixed
+
+- A failed load no longer leaves the `AssetReference` unusable.
+- Sub-assets of one file are no longer returned for each other.
+- One owner's `Unload` no longer releases an asset another owner still uses.
+- `Unload` during a load releases the arriving asset; a load after it gets the asset.
+- `LoadAssetAsync` after `Dispose` returns `null` and loads nothing.
+
 ## [1.0.2] - 2026-11-02
 
 ### Fixed
