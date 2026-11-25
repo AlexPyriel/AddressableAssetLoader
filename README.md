@@ -25,10 +25,13 @@ Assembly name: `GDF.AddressableAssetLoader`
 
 ## Installation (UPM via Git)
 
-Add this dependency to `Packages/manifest.json`:
+Add the package and its git-hosted dependencies to `Packages/manifest.json`. Package Manager reads only version
+numbers from a package's own `dependencies`, so it cannot fetch git-hosted ones by itself; skip lines the project
+already has:
 
 ```json
-"com.gdf.addressable-asset-loader": "https://github.com/AlexPyriel/AddressableAssetLoader.git#v2.0.0"
+"com.gdf.addressable-asset-loader": "https://github.com/AlexPyriel/AddressableAssetLoader.git#v2.0.0",
+"com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11"
 ```
 
 For development tracking (not recommended for production), use `#main` instead of a tag.
