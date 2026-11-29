@@ -2,7 +2,7 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
-namespace AddressableAssetLoader
+namespace GDF.AddressableAssetLoader
 {
     /// <summary>
     /// Shared base service for loading addressable prefabs and resolving a required root component.

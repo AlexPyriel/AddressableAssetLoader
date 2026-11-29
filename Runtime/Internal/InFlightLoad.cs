@@ -1,6 +1,6 @@
 using Cysharp.Threading.Tasks;
 
-namespace AddressableAssetLoader.Internal
+namespace GDF.AddressableAssetLoader.Internal
 {
     /// <summary>
     /// Stores the shared completion state for a single in-flight asset load.

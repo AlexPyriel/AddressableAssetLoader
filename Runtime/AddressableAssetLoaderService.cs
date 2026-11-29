@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-namespace AddressableAssetLoader
+namespace GDF.AddressableAssetLoader
 {
     /// <summary>
     /// Shared base service for loading Addressables assets of a specific Unity object type.

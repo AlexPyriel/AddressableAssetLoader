@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.0] - Unreleased
+
+### Changed (breaking)
+
+- Namespaces carry the `GDF.` prefix: `AddressableAssetLoader` → `GDF.AddressableAssetLoader` (with `.Internal`).
+  Replace `using AddressableAssetLoader;` with `using GDF.AddressableAssetLoader;`. Assembly names do not change.
+
 ## [2.0.0] - 2026-11-29
 
 `Unload` gives back one ownership instead of releasing the asset at once: code that loads an asset several times must

@@ -30,7 +30,7 @@ numbers from a package's own `dependencies`, so it cannot fetch git-hosted ones 
 already has:
 
 ```json
-"com.gdf.addressable-asset-loader": "https://github.com/AlexPyriel/AddressableAssetLoader.git#v2.0.0",
+"com.gdf.addressable-asset-loader": "https://github.com/AlexPyriel/AddressableAssetLoader.git#v3.0.0",
 "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11"
 ```
 
@@ -39,14 +39,14 @@ For development tracking (not recommended for production), use `#main` instead o
 You can also install it from Unity Package Manager:
 
 - `Window -> Package Manager -> + -> Add package from git URL...`
-- `https://github.com/AlexPyriel/AddressableAssetLoader.git#v2.0.0`
+- `https://github.com/AlexPyriel/AddressableAssetLoader.git#v3.0.0`
 
 ## Usage
 
 Create thin concrete loaders for the asset types your project needs.
 
 ```csharp
-using AddressableAssetLoader;
+using GDF.AddressableAssetLoader;
 using UnityEngine;
 
 public sealed class AddressableAudioClipLoaderService : AddressableAssetLoaderService<AudioClip>

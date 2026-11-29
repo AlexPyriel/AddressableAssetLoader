@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.TestTools;
 
-namespace AddressableAssetLoader.Tests.PlayMode
+namespace GDF.AddressableAssetLoader.Tests.PlayMode
 {
     /// <summary>
     /// Loading on the real Addressables runtime. Runs only in the package test host, which provides the asset

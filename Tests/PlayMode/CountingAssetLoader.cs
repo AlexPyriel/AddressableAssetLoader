@@ -2,7 +2,7 @@ using Cysharp.Threading.Tasks;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-namespace AddressableAssetLoader.Tests.PlayMode
+namespace GDF.AddressableAssetLoader.Tests.PlayMode
 {
     /// <summary>Real Addressables loading with counters on the two calls that touch the Addressables runtime.</summary>
     internal sealed class CountingAssetLoader : AddressableAssetLoaderService<UnityEngine.Object>

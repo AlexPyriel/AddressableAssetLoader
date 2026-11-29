@@ -1,6 +1,6 @@
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-namespace AddressableAssetLoader.Internal
+namespace GDF.AddressableAssetLoader.Internal
 {
     /// <summary>
     /// A cached asset handle and the number of callers that loaded it and have not unloaded it yet.

@@ -7,7 +7,7 @@ using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.TestTools;
 
-namespace AddressableAssetLoader.Tests.EditMode
+namespace GDF.AddressableAssetLoader.Tests.EditMode
 {
     public sealed class AddressableAssetLoaderServiceTests
     {
