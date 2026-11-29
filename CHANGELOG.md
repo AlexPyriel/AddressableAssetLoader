@@ -1,6 +1,6 @@
 # Changelog
 
-## [2.0.0] - 2026-11-23
+## [2.0.0] - 2026-11-29
 
 `Unload` gives back one ownership instead of releasing the asset at once: code that loads an asset several times must
 unload it as many times.
