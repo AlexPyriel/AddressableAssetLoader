@@ -2,6 +2,8 @@
 
 ## [3.0.0] - 2026-11-30
 
+Breaking release: the namespace becomes `GDF.AddressableAssetLoader`; code that uses the package changes one `using`.
+
 ### Changed (breaking)
 
 - Namespaces carry the `GDF.` prefix: `AddressableAssetLoader` → `GDF.AddressableAssetLoader` (with `.Internal`).
